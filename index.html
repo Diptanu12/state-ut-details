@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interactive India Map — Developed By Diptanu Baidya</title>
+    <link rel="shortcut icon" href="./fav.png" type="image/x-icon" />
+    <style></style>
+  </head>
+  <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="footer1">
+          <h1>Developed by <span>Diptanu Baidya</span></h1>
+          <div class="socials">
+            <a href="https://www.instagram.com/diptanub__/" target="_blank">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"
+                alt="Instagram"
+              />
+            </a>
+            <a href="https://in.linkedin.com/in/diptanubaidya" target="_blank">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
+                alt="LinkedIn"
+              />
+            </a>
+            <a href="https://github.com/Diptanu12" target="_blank">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/2111/2111425.png"
+                alt="GitHub"
+              />
+            </a>
+
+            <a href="https://x.com/diptanubaidya13" target="_blank">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/733/733579.png"
+                alt="Twitter"
+              />
+            </a>
+          </div>
+        </div>
+
+        <h1 style="font-size: 22px">Interactive India Map</h1>
+        <div class="controls">
+          <button id="fit">Reset View</button>
+          <button id="zoom-in">Zoom In</button>
+          <button id="zoom-out">Zoom Out</button>
+        </div>
+      </header>
+
+      <div id="map-container">
+        <div class="map-toolbar muted small">
+          Tip: Hover a state to see details on the right. On mobile, tap a state
+          to show details.
+        </div>
+        <div class="svg-wrap" id="svg-wrap">
+          <div id="map">Loading map…</div>
+        </div>
+
+        <div id="tooltip" class="tooltip" aria-hidden="true">
+          <h3 id="tt-name">State</h3>
+          <div class="meta" id="tt-meta">Capital • Population • Literacy</div>
+          <div class="mini-list" id="tt-list"></div>
+        </div>
+      </div>
+
+      <aside id="detail-panel" role="region" aria-label="State details">
+        <h2 id="detail-title">Hover or tap a State / Union Territory</h2>
+        <div id="detail-sub" class="muted small">
+          Full profile will appear here on hover (desktop) or tap (mobile).
+        </div>
+        <div class="divider"></div>
+        <div id="detail-content"></div>
+        <div class="divider"></div>
+        <div class="muted small">
+          Controls: Pan by dragging, pinch to zoom on touch, or use buttons
+          above.
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      const STATE_DATA = {
+        "Andhra Pradesh": {
+          population: "52,221,000",
+          literacy: "67.4%",
+          capital: "Amaravati",
+          stateBird: "Indian Roller (Coracias benghalensis)",
+          stateAnimal: "Blackbuck (Antilope cervicapra)",
+          stateFlower: "Tamarind Flower",
+          stateTree: "Neem (Azadirachta indica)",
+          airports: [
+            "Visakhapatnam Airport (VTZ)",
+            "Vijayawada Airport (VGA)",
+            "Tirupati Airport (TIR)",
+          ],
+          railwayZones: ["South Central Railway (SCR)"],
+          mainIndustries: [
+            "Agriculture (paddy, sugarcane)",
+            "Fishery",
+            "Textiles",
+            "IT services in Vizag and Amaravati region",
+          ],
+          festivals: ["Sankranti", "Ugadi", "Pushkaralu (river festival)"],
+          nationalParks: [
+            "Sri Venkateswara NP",
+            "Kambalakonda Wildlife Sanctuary (Visakhapatnam)",
+            "Rollapadu (conservation area)",
+          ],
+          sanctuaries: ["Pulicat Bird Sanctuary", "Papikonda WLS"],
+          rivers: ["Godavari", "Krishna", "Penna", "Palar"],
+          dams: [
+            "Srisailam Dam",
+            "Nagarjuna Sagar",
+            "Polavaram (under construction/ongoing)",
+            "Somasila",
+          ],
+          mountainRanges: ["Eastern Ghats"],
+          importantCities: [
+            "Visakhapatnam",
+            "Vijayawada",
+            "Tirupati",
+            "Guntur",
+            "Kurnool",
+            "Anantapur",
+          ],
+          famousSites: [
+            "Tirumala Venkateswara Temple (Tirupati)",
+            "Araku Valley",
+            "Konaseema",
+            "Borra Caves",
+            "Amaravati Stupa",
+          ],
+          history:
+            "Region of Satavahanas, Eastern Chalukyas, Vijayanagara Empire; rich Buddhist and medieval history.",
+          climate:
+            "Tropical coastal climate; hot summers, moderate monsoon, pleasant winters.",
+          notes:
+            "Major ports: Visakhapatnam, Krishnapatnam (nearby). Significant agricultural base.",
+        },
+
+        "Arunachal Pradesh": {
+          population: "1,383,000",
+          literacy: "65.4%",
+          capital: "Itanagar",
+          stateBird: "Great Indian Hornbill (Buceros bicornis)",
+          stateAnimal:
+            "Clouded Leopard / Capped Langur (various endemic species)",
+          stateFlower: "Lady's Slipper (Cypripedium spp.) / orchids",
+          stateTree: "Giant Oaks and local endemic species",
+          airports: [
+            "Itanagar/Tezpur (proximate major airport)",
+            "Tawang Helipads and small strips",
+          ],
+          railwayZones: ["No major railway lines (road and air connectivity)"],
+          mainIndustries: [
+            "Agriculture (shifting cultivation historically), handloom, tourism",
+          ],
+          festivals: ["Losar (Tawang), Nyokum, Solung, Dree"],
+          nationalParks: ["Namdapha NP", "Pakhui (Pakke) NP"],
+          sanctuaries: ["Sessa Orchid Sanctuary", "D'Ering Memorial WLS"],
+          rivers: [
+            "Siang (Brahmaputra upper course)",
+            "Subansiri",
+            "Lohit",
+            "Dibang",
+          ],
+          dams: [
+            "Subansiri Lower HE Project (major & controversial)",
+            "ongoing hydropower projects",
+          ],
+          mountainRanges: [
+            "Eastern Himalaya; high mountains with deep valleys",
+          ],
+          importantCities: [
+            "Itanagar",
+            "Tawang",
+            "Ziro",
+            "Pasighat",
+            "Bomdila",
+          ],
+          famousSites: [
+            "Tawang Monastery (largest), Ziro Valley (UNESCO tentative natural site)",
+          ],
+          history:
+            "Ethnically diverse tribal region with strong cultural heritage and strategic frontier location.",
+          climate:
+            "Varies from subtropical in lowlands to alpine in highlands; heavy monsoon in some valleys.",
+          notes:
+            "High biodiversity; many endemic species and important conservation areas.",
+        },
+
+        Assam: {
+          population: "36,356,000",
+          literacy: "73.2%",
+          capital: "Dispur (Guwahati metro)",
+          stateBird: "White-winged Wood Duck (Asarcornis scutulata)",
+          stateAnimal: "One-horned Rhinoceros (Rhinoceros unicornis)",
+          stateFlower: "Foxtail Orchid (Rhynchostylis retusa)",
+          stateTree: "Hollong (Dipterocarpus macrocarpus)",
+          airports: [
+            "Lokpriya Gopinath Bordoloi Intl (Guwahati - GAU)",
+            "Dibrugarh (DIB)",
+            "Jorhat (JRH)",
+          ],
+          railwayZones: ["Northeast Frontier Railway (NFR)"],
+          mainIndustries: [
+            "Tea plantations (world-famous Assam tea)",
+            "Petroleum & natural gas",
+            "Agriculture",
+          ],
+          festivals: ["Bihu (Rongali Bihu), Ambubachi Mela"],
+          nationalParks: [
+            "Kaziranga NP (UNESCO WHS)",
+            "Manas NP (UNESCO WHS)",
+            "Nameri NP",
+            "Orang NP",
+            "Dehing Patkai NP",
+          ],
+          sanctuaries: [
+            "Pabitora WLS",
+            "Hollongapar Gibbon WLS",
+            "Dolphin sanctuaries in riverine islands",
+          ],
+          rivers: ["Brahmaputra (major), Barak and tributaries"],
+          dams: [
+            "Hydro projects on tributaries; large river barrages and irrigation works",
+          ],
+          mountainRanges: ["Patkai Range foothills, Naga hills fringe"],
+          importantCities: [
+            "Guwahati",
+            "Jorhat",
+            "Dibrugarh",
+            "Silchar",
+            "Tezpur",
+          ],
+          famousSites: [
+            "Kaziranga National Park",
+            "Kamakhya Temple (Guwahati)",
+            "Majuli (largest river island)",
+          ],
+          history:
+            "Ancient kingdom of Kamarupa; later the Ahom kingdom (600+ years).",
+          climate:
+            "Humid subtropical with heavy monsoon rainfall; flood-prone plains.",
+          notes:
+            "Important biodiversity and riverine ecosystems; cultural hub of Northeast India.",
+        },
+
+        Bihar: {
+          population: "128,500,000",
+          literacy: "69.8%",
+          capital: "Patna",
+          stateBird:
+            "Indian Roller / House Sparrow (common) — symbolic uses vary",
+          stateAnimal: "Gaur / Wild species historically (local fauna vary)",
+          stateFlower: "Kachnar (Bauhinia variegata)",
+          stateTree: "Peepal (Ficus religiosa)",
+          airports: [
+            "Jayprakash Narayan Intl (Patna - PAT)",
+            "Gaya Airport (GAY)",
+          ],
+          railwayZones: ["East Central Railway (ECR)"],
+          mainIndustries: [
+            "Agriculture (paddy, sugarcane, wheat)",
+            "Small-scale industry, handicrafts",
+          ],
+          festivals: ["Chhath Puja (major), Sonepur Mela, Holi"],
+          nationalParks: ["Valmiki NP (Bettiah, protected)"],
+          sanctuaries: ["Udayapur (local)", "Bhimalgiri (regional)"],
+          rivers: [
+            "Ganges (Ganga)",
+            "Kosi (notorious for floods)",
+            "Gandak",
+            "Sone",
+          ],
+          dams: [
+            "Kosi Barrage (Koshi project)",
+            "Dams and irrigation works on tributaries",
+          ],
+          mountainRanges: ["Chota Nagpur Plateau (western fringe)"],
+          importantCities: [
+            "Patna",
+            "Gaya (religious)",
+            "Nalanda",
+            "Bhagalpur",
+            "Muzaffarpur",
+          ],
+          famousSites: [
+            "Bodh Gaya (Mahabodhi Temple)",
+            "Nalanda University ruins",
+            "Rajgir and Vaishali",
+          ],
+          history:
+            "Cradle of ancient Indian civilization; Magadha empire (Maurya, Gupta) and major Buddhist sites.",
+          climate:
+            "Humid subtropical; hot summers, strong monsoon, cool winters.",
+          notes:
+            "High historical importance for Buddhism and ancient learning.",
+        },
+
+        Chhattisgarh: {
+          population: "32,800,000",
+          literacy: "71%",
+          capital: "Raipur",
+          stateBird: "Hill Myna",
+          stateAnimal: "Wild Water Buffalo / Tiger (regions)",
+          stateFlower: "Tendu flower (used for bidi leaves)",
+          stateTree: "Sal (Shorea robusta)",
+          airports: [
+            "Swami Vivekananda Airport (Raipur - RPR)",
+            "Jagdalpur (small airstrip)",
+          ],
+          railwayZones: ["South East Central Railway (SECR)"],
+          mainIndustries: [
+            "Mining (coal, bauxite), steel, thermal power, agriculture (rice)",
+          ],
+          festivals: [
+            "Bastar Dussehra (distinct cultural festival)",
+            "Goncha, Madai",
+          ],
+          nationalParks: [
+            "Kanger Ghati NP",
+            "Indravati NP",
+            "Sanjay-Dubri (nearby)",
+          ],
+          sanctuaries: ["Achanakmar WLS", "Barnawapara WLS"],
+          rivers: ["Mahanadi", "Indravati", "Hasdeo", "Seonath"],
+          dams: [
+            "Kinnerasani, Upper Kolab (sharing with Odisha in some basins)",
+            "Dudhawa",
+          ],
+          mountainRanges: ["Maikal Hills", "Satpura foothills (south-west)"],
+          importantCities: [
+            "Raipur",
+            "Jagdalpur",
+            "Bastar region towns",
+            "Bilaspur",
+          ],
+          famousSites: [
+            "Chitrakote Falls (Jagdalpur)",
+            "Kanger Ghati cave systems",
+            "Tribal cultural centers",
+          ],
+          history:
+            "Region with rich tribal cultures and ancient forts; British-era and modern mining history.",
+          climate:
+            "Tropical with distinct monsoon; large forest cover in many districts.",
+          notes:
+            "Important for central India's mineral resources and tribal heritage.",
+        },
+
+        Goa: {
+          population: "1,680,000",
+          literacy: "88.7%",
+          capital: "Panaji (Panjim)",
+          stateBird:
+            "Ruby-throated Bulbul / Black-headed Babbler (local variations)",
+          stateAnimal: "Dolphin (marine) / Indian Flying Fox (wildlife)",
+          stateFlower:
+            "Bougainvillea (widely used) / Jasmine in some symbolism",
+          stateTree: "Coconut",
+          airports: [
+            "Dabolim (Goa International - GOI)",
+            "Manohar International Airport, Mopa (new)",
+          ],
+          railwayZones: ["South Western Railway (SWR)"],
+          mainIndustries: [
+            "Tourism (major), fishing, mining (iron ore historically), cashew processing",
+          ],
+          festivals: [
+            "Shigmo (Goan Holi), Carnival, Feast of St. Francis Xavier",
+          ],
+          nationalParks: ["Bhagwan Mahavir / Mollem National Park (Mollem)"],
+          sanctuaries: [
+            "Bondla WLS",
+            "Salim Ali Bird Sanctuary (Chorao island)",
+          ],
+          rivers: ["Mandovi", "Zuari"],
+          dams: ["Salaulim Dam", "Anjunem Reservoir"],
+          mountainRanges: ["Western Ghats (Goa portion)"],
+          importantCities: [
+            "Panaji (Panjim)",
+            "Margao (Madgaon)",
+            "Vasco da Gama",
+            "Mapusa",
+          ],
+          famousSites: [
+            "Basilica of Bom Jesus (Old Goa)",
+            "Dudhsagar Falls",
+            "Beaches (Anjuna, Baga)",
+            "Spice Plantations",
+          ],
+          history:
+            "Portuguese colony for centuries; unique Indo-Portuguese architecture and culture.",
+          climate:
+            "Tropical monsoon; humid with heavy rains during monsoon season.",
+          notes: "High tourism dependence and unique cultural fusion.",
+        },
+
+        Gujarat: {
+          population: "72,041,000",
+          literacy: "82.0%",
+          capital: "Gandhinagar",
+          stateBird:
+            "Greater Flamingo / Indian Roller (state symbols often vary)",
+          stateAnimal: "Asiatic Lion (Gir) — Panthera leo persica",
+          stateFlower:
+            "Butea monosperma (Flame of the Forest) / Khejri for desert zones",
+          stateTree: "Banyan",
+          airports: [
+            "Sardar Vallabhbhai Patel Intl (Ahmedabad - AMD)",
+            "Vadodara (BDQ)",
+            "Surat (STV)",
+          ],
+          railwayZones: ["Western Railway (WR)"],
+          mainIndustries: [
+            "Petrochemicals, textiles, diamonds (surat), pharmaceuticals, ports/shipbuilding, agriculture",
+          ],
+          festivals: ["Navratri (Garba/Dandiya), Rann Utsav"],
+          nationalParks: [
+            "Gir NP (Asiatic lions)",
+            "Marine National Park (Gulf of Kutch)",
+          ],
+          sanctuaries: [
+            "Wild Ass Sanctuary (Little Rann of Kutch)",
+            "Purna WLS",
+          ],
+          rivers: ["Narmada", "Tapi", "Sabarmati", "Mahi"],
+          dams: ["Sardar Sarovar (Narmada project)", "Ukai Dam", "Kadana Dam"],
+          mountainRanges: [
+            "Aravalli (north-east fringe)",
+            "Vindhyas influence in east",
+          ],
+          importantCities: ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhuj"],
+          famousSites: [
+            "Rann of Kutch (seasonal salt marsh)",
+            "Somnath Temple",
+            "Dwarka",
+            "Sabarmati Ashram (Gandhi)",
+          ],
+          history:
+            "Ancient Harappan links, maritime trade, rich Jain and Hindu cultural heritage, colonial Indian trade hubs.",
+          climate:
+            "Semi-arid in north-west (Kutch), tropical in south; hot summers, mild winters.",
+          notes:
+            "Large industrial and port economy; Gujarat Investment Region is significant for manufacturing.",
+        },
+
+        Haryana: {
+          population: "28,200,000",
+          literacy: "76.6%",
+          capital: "Chandigarh (shared with Punjab)",
+          stateBird: "Black Francolin (Francolinus francolinus)",
+          stateAnimal: "Blackbuck",
+          stateFlower: "Lotus (state symbol areas)",
+          stateTree: "Peepal/Banyan",
+          airports: [
+            "Indira Gandhi Intl (Delhi) serves major cities; Hisar Airport (small)",
+          ],
+          railwayZones: ["Northern Railway (NR)"],
+          mainIndustries: [
+            "Automobile manufacturing (Gurugram region), IT services, agriculture (wheat, sugarcane)",
+          ],
+          festivals: ["Teej, Baisakhi, Lohri (regionally)"],
+          nationalParks: [
+            "Sultanpur Bird Sanctuary (not full NP but protected)",
+          ],
+          sanctuaries: [
+            "Kalesar and other protected forest patches",
+            "Sultanpur WLS",
+          ],
+          rivers: [
+            "Yamuna (east boundary)",
+            "Ghaggar (seasonal)",
+            "Sutlej (western fringe canals)",
+          ],
+          dams: ["Various irrigation barrages and minor reservoirs"],
+          mountainRanges: ["Shivalik foothills (north)"],
+          importantCities: [
+            "Gurugram (Gurgaon)",
+            "Faridabad",
+            "Karnal",
+            "Panipat",
+            "Hisar",
+            "Rohtak",
+          ],
+          famousSites: [
+            "Kurukshetra (Mahabharata sites)",
+            "Sultanpur Bird Sanctuary",
+          ],
+          history:
+            "Ancient Vedic sites, later medieval and colonial development; part of modern industrial belt near Delhi.",
+          climate:
+            "Subtropical with hot summers, cold winters; monsoon rains moderate.",
+          notes: "Rapid urbanization near NCR (National Capital Region).",
+        },
+
+        "Himachal Pradesh": {
+          population: "7,400,000",
+          literacy: "83.8%",
+          capital: "Shimla",
+          stateBird: "Himalayan Monal (Lophophorus impejanus)",
+          stateAnimal: "Snow Leopard (higher altitudes) / Himalayan Tahr",
+          stateFlower: "Pink Rhododendron (Rhododendron spp.)",
+          stateTree: "Deodar (Cedrus deodara)",
+          airports: [
+            "Kullu-Manali Airport (Bhuntar)",
+            "Shimla Airport (small)",
+            "Dharamshala (Gaggal)",
+          ],
+          railwayZones: ["Kangra Valley Railway (heritage narrow gauge)"],
+          mainIndustries: [
+            "Tourism, apple horticulture, hydropower, handicrafts",
+          ],
+          festivals: [
+            "Kullu Dussehra, Shimla Summer festivals, Losar (in some areas)",
+          ],
+          nationalParks: [
+            "Great Himalayan NP (UNESCO tentative)",
+            "Pin Valley NP",
+            "Inderkilla NP",
+            "Khirganga NP",
+          ],
+          sanctuaries: ["Simbalbara WLS", "Chail conservation areas"],
+          rivers: ["Beas", "Sutlej", "Chenab (upper tributaries)"],
+          dams: [
+            "Bhakra-Nangal (upstream control on Sutlej - major), Pong (Beas)",
+          ],
+          mountainRanges: [
+            "Himalayas (Dhauladhar, Pir Panjal, Great Himalaya)",
+          ],
+          importantCities: [
+            "Shimla",
+            "Dharamshala",
+            "Manali",
+            "Kullu",
+            "Kinnaur (regions)",
+          ],
+          famousSites: [
+            "Rohtang Pass",
+            "McLeod Ganj (Dalai Lama seat in India)",
+            "Spiti and Lahaul valleys",
+          ],
+          history:
+            "Hill kingdoms, later British hill stations; pre-modern trade routes.",
+          climate:
+            "Alpine in high altitudes, pleasant summers, heavy snow in winters at high elevations.",
+          notes: "Important for mountain biodiversity and trekking circuits.",
+        },
+
+        Jharkhand: {
+          population: "40,000,000",
+          literacy: "74.3%",
+          capital: "Ranchi",
+          stateBird: "Indian Roller",
+          stateAnimal: "Elephant / Tiger regionally",
+          stateFlower: "Karanj (Pongamia pinnata)",
+          stateTree: "Sal (Shorea robusta)",
+          airports: [
+            "Birsa Munda Airport (Ranchi - IXR)",
+            "Dumka/Deoghar (regional airstrips)",
+            "Jamshedpur airport (limited)",
+          ],
+          railwayZones: ["South Eastern Railway (SER)"],
+          mainIndustries: [
+            "Mining (coal, iron ore), steel, heavy engineering, agriculture",
+          ],
+          festivals: ["Karma, Sarhul, Tusu"],
+          nationalParks: ["Betla NP (Palamau)"],
+          sanctuaries: ["Hazaribagh WLS", "Ranchi region sanctuaries"],
+          rivers: ["Damodar", "Subarnarekha", "Koel", "Barakar"],
+          dams: ["Maithon Dam", "Panchet Dam", "Konar Dam", "Tenughat"],
+          mountainRanges: ["Chota Nagpur Plateau"],
+          importantCities: [
+            "Ranchi",
+            "Jamshedpur",
+            "Dhanbad",
+            "Bokaro",
+            "Giridih",
+          ],
+          famousSites: [
+            "Deoghar (Baidyanath Dham)",
+            "Hazaribagh Wildlife",
+            "Netarhat plateau",
+          ],
+          history:
+            "Coal and mineral-rich areas with tribal heritage; industrialization in 20th century.",
+          climate: "Tropical with hot summers and moderate to heavy monsoon.",
+          notes: "Major mineral wealth and heavy industries present.",
+        },
+
+        Karnataka: {
+          population: "67,600,000",
+          literacy: "75.6%",
+          capital: "Bengaluru",
+          stateBird: "Indian Roller (Brahminy Kite regionally)",
+          stateAnimal: "Indian Elephant / Tiger",
+          stateFlower: "Lotus (Nelumbo nucifera)",
+          stateTree: "Sandalwood (Santalum album) historically notable",
+          airports: [
+            "Kempegowda Intl (Bengaluru - BLR)",
+            "Mangalore (IXE)",
+            "Hubli (HBX)",
+            "Mysore (MYQ)",
+          ],
+          railwayZones: ["South Western Railway (SWR)"],
+          mainIndustries: [
+            "IT & services (Bengaluru), aerospace, textiles, agriculture (coffee, spices)",
+          ],
+          festivals: ["Dasara (Mysore), Ugadi, Karaga"],
+          nationalParks: [
+            "Bandipur NP",
+            "Nagarhole (Rajiv Gandhi) NP",
+            "Kudremukh NP",
+            "Anshi (Kali) NP",
+            "Dandeli WLS",
+          ],
+          sanctuaries: ["Bhadra WLS", "Ranganathittu Bird Sanctuary"],
+          rivers: ["Cauvery", "Krishna (part)", "Tungabhadra", "Sharavathi"],
+          dams: [
+            "Krishna Raja Sagara (KRS)",
+            "Almatti",
+            "Hemavati Dam",
+            "Tungabhadra Dam",
+          ],
+          mountainRanges: ["Western Ghats (Sahyadri), Deccan plateau hills"],
+          importantCities: [
+            "Bengaluru",
+            "Mysuru",
+            "Mangalore",
+            "Hubli-Dharwad",
+            "Belgaum",
+          ],
+          famousSites: [
+            "Hampi (UNESCO WHS)",
+            "Mysore Palace",
+            "Coorg (Kodagu)",
+            "Badami cave temples",
+          ],
+          history:
+            "Seat of Vijayanagara Empire, Hoysalas; rich historical monuments and temples.",
+          climate:
+            "Varies from coastal tropical to inland semi-arid; Western Ghats high rainfall pockets.",
+          notes: "Major IT hub and diverse landscape from coast to highlands.",
+        },
+
+        Kerala: {
+          population: "35,700,000",
+          literacy: "96.2%",
+          capital: "Thiruvananthapuram",
+          stateBird: "Great Hornbill (in forested areas) / Asian Koel common",
+          stateAnimal: "Elephant (Indian Elephant)",
+          stateFlower: "Golden Shower (Cassia fistula)",
+          stateTree: "Coconut",
+          airports: ["Trivandrum (TRV)", "Cochin Intl (COK)", "Calicut (CCJ)"],
+          railwayZones: ["Southern Railway (SR)"],
+          mainIndustries: [
+            "Tourism (backwaters), spices, coir, fishing, remittances (Gulf)",
+          ],
+          festivals: ["Onam (major), Vishu, Theyyam (north Kerala)"],
+          nationalParks: [
+            "Periyar NP",
+            "Silent Valley NP",
+            "Eravikulam NP",
+            "Mathikettan Shola NP",
+            "Anamudi Shola NP",
+            "Mukurthi NP (nearby in TN)",
+          ],
+          sanctuaries: [
+            "Thattekad Bird Sanctuary",
+            "Chinnar WLS",
+            "Neyyar WLS",
+          ],
+          rivers: ["Periyar", "Bharathapuzha (Nila)", "Pamba", "Kallada"],
+          dams: [
+            "Idukki (major hydroelectric), Mullaperiyar (controversial/shared)",
+            "Idamalayar",
+          ],
+          mountainRanges: [
+            "Western Ghats (southern portion), Cardamom Hills, Anaimalai",
+          ],
+          importantCities: [
+            "Thiruvananthapuram",
+            "Kochi (Cochin)",
+            "Kozhikode",
+            "Kollam",
+            "Thrissur",
+          ],
+          famousSites: [
+            "Kerala backwaters (Alleppey), Munnar tea gardens, Sabarimala pilgrimage",
+          ],
+          history:
+            "Ancient spice trade links; colonial influences (Portuguese, Dutch, British); strong literacy & social indices.",
+          climate:
+            "Tropical monsoon with heavy rainfall on windward western ghats.",
+          notes: "High human development indices and unique social indicators.",
+        },
+
+        "Madhya Pradesh": {
+          population: "85,358,000",
+          literacy: "70.6%",
+          capital: "Bhopal",
+          stateBird: "Indian Paradise Flycatcher",
+          stateAnimal: "Barasingha (Swamp Deer) / Tiger in reserves",
+          stateFlower: "Gulmohar/Local flora varies",
+          stateTree: "Sal/Teak regions",
+          airports: [
+            "Raja Bhoj (Bhopal - BHO)",
+            "Devi Ahilya Bai Holkar (Indore - IDR)",
+            "Jabalpur (JLR)",
+            "Khajuraho (HJR)",
+          ],
+          railwayZones: [
+            "West Central Railway (WCR)",
+            "West Central/Western overlap",
+          ],
+          mainIndustries: [
+            "Agriculture, mining (limestone, bauxite), tourism (historical sites), forest products",
+          ],
+          festivals: ["Teej, Holi, Diwali, local tribal festivals"],
+          nationalParks: [
+            "Kanha NP",
+            "Pench NP",
+            "Bandhavgarh NP",
+            "Satpura NP",
+            "Panna NP",
+            "Madhav NP",
+            "Bori NP",
+            "Sanjay-Dubri NP",
+          ],
+          sanctuaries: ["Nauradehi WLS", "Pench (MP section)"],
+          rivers: ["Narmada", "Tawa", "Chambal", "Betwa", "Sone"],
+          dams: ["Indira Sagar", "Omkareshwar", "Tawa Dam", "Kukdi projects"],
+          mountainRanges: ["Vindhya Range", "Satpura Range"],
+          importantCities: [
+            "Bhopal",
+            "Indore",
+            "Gwalior",
+            "Jabalpur",
+            "Ujjain",
+          ],
+          famousSites: [
+            "Kanha and Bandhavgarh (tiger reserves)",
+            "Bhimbetka rock shelters (UNESCO)",
+            "Sanchi stupa",
+            "Khajuraho temples (UNESCO)",
+          ],
+          history:
+            "Central Indian kingdoms, Mauryan to medieval Rajput and Maratha influences.",
+          climate: "Tropical to subtropical; hot summers and moderate monsoon.",
+          notes: "Large state area; rich forest and wildlife reserves.",
+        },
+
+        Maharashtra: {
+          population: "124,904,000",
+          literacy: "82.3%",
+          capital: "Mumbai (state capital is Mumbai)",
+          stateBird: "Yellow-footed Green Pigeon (regional lists vary)",
+          stateAnimal: "Indian Giant Squirrel / Tiger in reserves",
+          stateFlower: "Jarul (Lagerstroemia speciosa)",
+          stateTree: "Mango / Banyan (important) / Coconut in coastal zones",
+          airports: [
+            "Chhatrapati Shivaji Maharaj Intl (Mumbai - BOM)",
+            "Pune (PNQ)",
+            "Nagpur (NAG)",
+            "Aurangabad (IXU)",
+          ],
+          railwayZones: [
+            "Central Railway (CR)",
+            "Western Railway (WR)",
+            "Central/Western mix",
+          ],
+          mainIndustries: [
+            "Finance & film (Mumbai), manufacturing, sugar, automotive, petrochemicals",
+          ],
+          festivals: ["Ganesh Chaturthi (major), Gudi Padwa, Diwali"],
+          nationalParks: [
+            "Tadoba-Andhari NP",
+            "Sanjay Gandhi NP (urban)",
+            "Navegaon NP",
+            "Sahyadri Westghats reserves",
+          ],
+          sanctuaries: [
+            "Chandoli WLS",
+            "Radhanagari WLS",
+            "Bhigwan wetlands (bird area)",
+          ],
+          rivers: ["Godavari", "Krishna", "Tapti", "Bhima", "Purna"],
+          dams: [
+            "Koyna Dam (major hydro source)",
+            "Jayakwadi (Nizam Sagar equivalent named differently)",
+            "Bhatsa",
+            "Khadakwasla",
+          ],
+          mountainRanges: ["Western Ghats (Sahyadri), Deccan plateau"],
+          importantCities: ["Mumbai", "Pune", "Nagpur", "Nashik", "Aurangabad"],
+          famousSites: [
+            "Ajanta & Ellora Caves (UNESCO nearby)",
+            "Gateway of India",
+            "Gateway monuments",
+            "Shirdi (religious)",
+          ],
+          history:
+            "Maratha Empire (Shivaji), colonial Bombay presidency, strong industrialization post-independence.",
+          climate:
+            "Coastal tropical to interior semi-arid; Western Ghats give high rainfall.",
+          notes:
+            "Economic powerhouse with diverse sectors and major port cities.",
+        },
+
+        Manipur: {
+          population: "3,200,000",
+          literacy: "76.9%",
+          capital: "Imphal",
+          stateBird: "Mrs. Hume's Pheasant (Impeyan Pheasant)",
+          stateAnimal:
+            "Sangai (brow-antlered deer, endemic to Keibul Lamjao) — Rucervus eldii",
+          stateFlower: "Red Vanda (orchid)",
+          stateTree: "Gmelina",
+          airports: ["Imphal Airport (IMF)"],
+          railwayZones: [
+            "Indian Railways extensions (recent road/rail connectivity improvements)",
+          ],
+          mainIndustries: [
+            "Agriculture, handicrafts (weaving), small-scale industry",
+          ],
+          festivals: ["Lai Haraoba, Yaosang"],
+          nationalParks: [
+            "Keibul Lamjao NP (world's only floating national park, on Loktak Lake)",
+          ],
+          sanctuaries: ["Yangoupokpi-Lokchao WLS"],
+          rivers: ["Manipur River", "Imphal River"],
+          dams: ["Ithai Barrage (Loktak project)"],
+          mountainRanges: ["Eastern Himalayan foothills"],
+          importantCities: ["Imphal", "Thoubal", "Churachandpur", "Ukhrul"],
+          famousSites: [
+            "Loktak Lake (floating phumdis), Keibul Lamjao NP, Kangla Fort",
+          ],
+          history:
+            "Independent Meitei kingdom prior to merger into India; rich tradition and dance forms.",
+          climate:
+            "Subtropical to temperate at higher elevations; heavy monsoon rainfall.",
+          notes:
+            "High cultural significance with fragile wetlands (Loktak) needing conservation.",
+        },
+
+        Meghalaya: {
+          population: "3,400,000",
+          literacy: "74.4%",
+          capital: "Shillong",
+          stateBird: "Hill Myna",
+          stateAnimal:
+            "Clouded Leopard (rare locally) / Asian elephant historically",
+          stateFlower: "Rhododendron spp.",
+          stateTree: "Various oaks and local trees",
+          airports: [
+            "Shillong Airport (regionally connected)",
+            "Shillong and Umroi Airstrip (small)",
+          ],
+          railwayZones: ["Limited rail connectivity; mostly road network"],
+          mainIndustries: [
+            "Agriculture (rice, betel nut), tourism (ecotourism), coal in areas (controversial)",
+          ],
+          festivals: ["Wangala (Garo), Shad Suk Mynsiem (Khasi)"],
+          nationalParks: [
+            "Nokrek NP (Garo Hills, near Meghalaya border)",
+            "Balphakram (Garo Hills)",
+          ],
+          sanctuaries: ["Siju, Nongkhyllem WLSs"],
+          rivers: ["Umiam (Barapani), Umngot (Dawki)"],
+          dams: ["Umiam Lake reservoir"],
+          mountainRanges: ["Garo-Khasi-Jaintia Hills"],
+          importantCities: ["Shillong", "Cherrapunji (Sohra)", "Tura"],
+          famousSites: [
+            "Living Root Bridges (Cherrapunji region)",
+            "Mawsynram (wettest place)",
+            "Shillong Peak",
+          ],
+          history:
+            "Tribal kingdoms and colonial hill station heritage; strong matrilineal customs among Khasi & Garo.",
+          climate:
+            "Extremely high rainfall areas; subtropical highland climate at higher elevations.",
+          notes:
+            "Exceptional biodiversity and unique living root bridge architecture.",
+        },
+
+        Mizoram: {
+          population: "1,200,000",
+          literacy: "91.3%",
+          capital: "Aizawl",
+          stateBird:
+            "Hcover (local hill birds) / small passerines; state bird often referenced as partridge species",
+          stateAnimal: "Serow / Clouded Leopard (in region)",
+          stateFlower: "Vanda orchids",
+          stateTree: "Bamboo (extensive) / Teak in plantations",
+          airports: ["Lengpui Airport (Aizawl - AJL)"],
+          railwayZones: ["Limited; ongoing connectivity projects"],
+          mainIndustries: [
+            "Agriculture (jhum shifting cultivation historically), handicrafts, bamboo products",
+          ],
+          festivals: ["Chapchar Kut, Pawl Kut"],
+          nationalParks: [
+            "Phawngpui (Blue Mountain) National Park, Murlen region",
+          ],
+          sanctuaries: ["Dampa Tiger Reserve (partial listings)"],
+          rivers: ["Tlawng", "Tuirial"],
+          dams: ["Small local reservoirs and proposed projects"],
+          mountainRanges: ["Lushai Hills"],
+          importantCities: ["Aizawl", "Lunglei", "Champhai"],
+          famousSites: [
+            "Phawngpui National Park (Blue Mountain), Vantawng Falls",
+          ],
+          history:
+            "Lushai (Mizo) cultural region with strong tribal identity and Christian missionary influences.",
+          climate:
+            "Tropical to subtropical with high rainfall on windward slopes.",
+          notes: "High literacy and strong social development indicators.",
+        },
+
+        Nagaland: {
+          population: "2,300,000",
+          literacy: "80.1%",
+          capital: "Kohima",
+          stateBird: "Great Indian Hornbill",
+          stateAnimal: "Barking Deer / Mithun (bovids) regionally",
+          stateFlower: "Rhododendron (local species)",
+          stateTree: "Oak and other temperate trees in highlands",
+          airports: ["Dimapur Airport (DMU)"],
+          railwayZones: ["Northeast Frontier Railway (extension projects)"],
+          mainIndustries: [
+            "Agriculture, horticulture, handicrafts, tourism (cultural)",
+          ],
+          festivals: ["Hornbill Festival (major cultural showcase)"],
+          nationalParks: ["Intanki NP (urban protected forest near Kohima)"],
+          sanctuaries: ["Puliebadze WLS"],
+          rivers: ["Doyang", "Dikhu"],
+          dams: ["Doyang Dam (hydro project)"],
+          mountainRanges: ["Naga Hills"],
+          importantCities: ["Kohima", "Dimapur", "Mon"],
+          famousSites: ["Kohima War Cemetery", "Dzükou Valley (trekking)"],
+          history:
+            "Tribal Naga kingdoms and distinct cultural/ethnic identity; complex political history in 20th century.",
+          climate:
+            "Subtropical to temperate in elevations; heavy monsoon rains.",
+          notes: "Distinct tribal cultures and vibrant handicrafts tradition.",
+        },
+
+        Odisha: {
+          population: "46,200,000",
+          literacy: "73.5%",
+          capital: "Bhubaneswar",
+          stateBird: "Indian Roller",
+          stateAnimal:
+            "Olive Ridley Turtle (coastal mass nesting) / Sambar deer inland",
+          stateFlower: "Ashoka (Saraca asoca)",
+          stateTree: "Banyan / Sal in forest regions",
+          airports: [
+            "Biju Patnaik Intl (Bhubaneswar - BBI)",
+            "Vishakhapatnam (nearby)",
+            "Rajahmundry (nearby)",
+          ],
+          railwayZones: ["East Coast Railway (ECoR)"],
+          mainIndustries: [
+            "Mining (iron ore, bauxite), steel, aluminum, ports, agriculture (paddy)",
+          ],
+          festivals: ["Rath Yatra (Puri), Durga Puja, Konark Dance Festival"],
+          nationalParks: [
+            "Simlipal NP",
+            "Bhitarakanika NP",
+            "Chilika Lake (Ramsar site, bird sanctuary)",
+            "Satkosia Gorge (reserve)",
+          ],
+          sanctuaries: [
+            "Chilika Bird Sanctuary",
+            "Nandankanan Zoological Park (conservation area)",
+          ],
+          rivers: ["Mahanadi", "Brahmani", "Baitarani", "Subarnarekha"],
+          dams: [
+            "Hirakud Dam (one of Asia's longest earthen dams)",
+            "Balimela",
+            "Upper Kolab",
+            "Machkund projects",
+          ],
+          mountainRanges: ["Eastern Ghats"],
+          importantCities: [
+            "Bhubaneswar",
+            "Cuttack",
+            "Puri",
+            "Brahmapur (Berhampur)",
+            "Sambalpur",
+          ],
+          famousSites: [
+            "Konark Sun Temple (UNESCO nearby), Jagannath Temple (Puri), Chilika Lake",
+          ],
+          history:
+            "Kalinga ancient kingdom famous for Ashoka's conquest; medieval temple-building traditions.",
+          climate:
+            "Coastal tropical; cyclones can affect the coast; inland moderate.",
+          notes:
+            "Rich temple architecture and coastal biodiversity (mangroves, marine life).",
+        },
+
+        Punjab: {
+          population: "30,900,000",
+          literacy: "76.7%",
+          capital: "Chandigarh (shared)",
+          stateBird: "Northern Goshawk / Black Francolin regionally",
+          stateAnimal: "Blackbuck (historical) / Nilgai locally",
+          stateFlower: "Gladiolus / certain official flowers vary",
+          stateTree: "Shisham (Dalbergia sissoo) / Banyan",
+          airports: [
+            "Sri Guru Ram Dass Jee Intl (Amritsar - ATQ)",
+            "Chandigarh Airport (IXC)",
+            "Ludhiana (small)",
+          ],
+          railwayZones: ["Northern Railway (NR)"],
+          mainIndustries: [
+            "Agriculture (wheat, rice - Green Revolution heartland), manufacturing, textiles",
+          ],
+          festivals: ["Baisakhi (major), Lohri, Gurpurabs (Sikh festivals)"],
+          nationalParks: ["Harike Bird Sanctuary (protected wetland)"],
+          sanctuaries: ["Abohar Wildlife Sanctuary (blackbuck)", "Harike WLS"],
+          rivers: ["Sutlej", "Beas", "Ghaggar (seasonal)"],
+          dams: [
+            "Bhakra-Nangal system (shared; Bhakra main reservoir)",
+            "Ranjit Sagar Dam",
+          ],
+          mountainRanges: ["Shivalik foothills (north)"],
+          importantCities: [
+            "Amritsar",
+            "Ludhiana",
+            "Jalandhar",
+            "Patiala",
+            "Chandigarh",
+          ],
+          famousSites: [
+            "Golden Temple (Harmandir Sahib, Amritsar)",
+            "Jallianwala Bagh",
+            "Wagah border ceremony",
+          ],
+          history:
+            "Historic center of Sikh religion and Punjab kingdoms; important in medieval and colonial times.",
+          climate: "Extremes of hot summers and cold winters; fertile plains.",
+          notes: "Major agricultural output and diaspora links (remittances).",
+        },
+
+        Rajasthan: {
+          population: "84,900,000",
+          literacy: "66.1%",
+          capital: "Jaipur",
+          stateBird: "Great Indian Bustard (critically endangered)",
+          stateAnimal: "Camel / Chinkara (Indian gazelle)",
+          stateFlower: "Khejri (Prosopis cineraria)",
+          stateTree: "Khejri",
+          airports: [
+            "Jaipur Intl (JAI)",
+            "Udaipur (UDR)",
+            "Jodhpur (JDH)",
+            "Jaisalmer (JSA)",
+          ],
+          railwayZones: ["North Western Railway (NWR)"],
+          mainIndustries: [
+            "Tourism (heritage), mining (marble, gypsum), handicrafts, agriculture (cotton, millet)",
+          ],
+          festivals: ["Pushkar Fair, Desert Festival Jaisalmer, Gangaur"],
+          nationalParks: [
+            "Ranthambore NP",
+            "Sariska NP",
+            "Sambhar Salt Lake bird sanctuary",
+            "Desert NP areas",
+            "Mukundra Hills NP",
+          ],
+          sanctuaries: ["Desert Wildlife Sanctuary, Tal Chappar (blackbuck)"],
+          rivers: ["Luni (endoreic), Banas, Chambal (shared)"],
+          dams: [
+            "Gandhi Sagar (on Chambal shared), Bisalpur, Rana Pratap Sagar",
+          ],
+          mountainRanges: ["Aravalli Range", "Thar Desert (sand dunes)"],
+          importantCities: [
+            "Jaipur",
+            "Udaipur",
+            "Jodhpur",
+            "Jaisalmer",
+            "Bikaner",
+          ],
+          famousSites: [
+            "Amber Fort (Jaipur), City Palace Udaipur, Mehrangarh Fort (Jodhpur), Jaisalmer Fort",
+          ],
+          history:
+            "Rajput kingdoms, forts and palaces; rich martial and artistic traditions.",
+          climate:
+            "Arid to semi-arid desert climate in west; sub-humid in east.",
+          notes: "Large state with significant tourism and desert ecosystems.",
+        },
+
+        Sikkim: {
+          population: "690,000",
+          literacy: "82.2%",
+          capital: "Gangtok",
+          stateBird: "Blood Pheasant (Ithaginis cruentus)",
+          stateAnimal: "Red Panda (Ailurus fulgens)",
+          stateFlower: "Orchids & Noble Dendrobium species",
+          stateTree: "Rhododendron / Oak species",
+          airports: [
+            "Pakyong Airport (small, near Gangtok)",
+            "Bagdogra (regional access)",
+          ],
+          railwayZones: [
+            "No major rail; nearest broad gauge at New Jalpaiguri (NJP)",
+          ],
+          mainIndustries: [
+            "Tourism (mountain, Buddhist pilgrimage), horticulture (cardamom), organic farming",
+          ],
+          festivals: ["Losar, Bumchu, Saga Dawa"],
+          nationalParks: ["Khangchendzonga NP (UNESCO World Heritage)"],
+          sanctuaries: ["Fambong Lho WLS", "Kyongnosla Alpine Sanctuary"],
+          rivers: ["Teesta", "Rangeet"],
+          dams: ["Teesta hydroelectric projects (several cascaded projects)"],
+          mountainRanges: ["Himalaya (Kangchenjunga massif)"],
+          importantCities: ["Gangtok", "Pelling", "Lachung", "Lachen"],
+          famousSites: [
+            "Tsomgo Lake (Changu), Gurudongmar Lake, views of Kangchenjunga",
+          ],
+          history:
+            "Former Kingdom of Sikkim; merged with India in 1975; Tibetan Buddhist cultural influence.",
+          climate:
+            "Alpine and subalpine climates at high elevations; cooler climate year-round.",
+          notes: "Noted for biodiversity and unique mountain ecosystems.",
+        },
+
+        "Tamil Nadu": {
+          population: "78,400,000",
+          literacy: "80.1%",
+          capital: "Chennai",
+          stateBird: "Indian Roller",
+          stateAnimal: "Nilgiri Tahr (in Nilgiri hills) / Elephant",
+          stateFlower: "Glory Lily / Lotus",
+          stateTree: "Neem / Tamarind widely",
+          airports: [
+            "Chennai Intl (MAA)",
+            "Coimbatore (CJB)",
+            "Madurai (IXM)",
+            "Tiruchirappalli (TRZ)",
+          ],
+          railwayZones: ["Southern Railway (SR)"],
+          mainIndustries: [
+            "Automobile manufacturing (Chennai), textiles, agriculture (rice, sugarcane), IT",
+          ],
+          festivals: ["Pongal (major), Tamil New Year, Thaipusam (regional)"],
+          nationalParks: [
+            "Mudumalai NP",
+            "Anamalai NP",
+            "Mukurthi NP",
+            "Gulf of Mannar Marine NP",
+          ],
+          sanctuaries: ["Vedanthangal Bird Sanctuary", "Point Calimere WLS"],
+          rivers: ["Cauvery", "Palar", "Vaigai", "Tamiraparani"],
+          dams: ["Mettur Dam", "Krishnagiri Dam", "Bhavani Sagar"],
+          mountainRanges: ["Western Ghats (Nilgiris), Eastern Ghats fringe"],
+          importantCities: [
+            "Chennai",
+            "Coimbatore",
+            "Madurai",
+            "Tiruchirappalli (Trichy)",
+            "Salem",
+          ],
+          famousSites: [
+            "Meenakshi Temple (Madurai), Mahabalipuram monuments, Rameswaram, Kanyakumari",
+          ],
+          history:
+            "Ancient Tamil Sangam culture; Chola, Pandya, Pallava dynasties with rich temple art.",
+          climate:
+            "Tropical wet and dry; strong coastal influences; northeast monsoon significant.",
+          notes:
+            "Rich cultural heritage and strong industrial base in south India.",
+        },
+
+        Telangana: {
+          population: "38,200,000",
+          literacy: "72.8%",
+          capital: "Hyderabad",
+          stateBird: "Indian Roller",
+          stateAnimal: "Spotted Deer / Blackbuck regionally",
+          stateFlower:
+            "Tangedu (Indian laburnum / Cassia fistula) regional emblem",
+          stateTree: "Tamarind / Neem",
+          airports: [
+            "Rajiv Gandhi Intl (Hyderabad - HYD)",
+            "Warangal (limited)",
+          ],
+          railwayZones: ["South Central Railway (SCR)"],
+          mainIndustries: [
+            "IT & services (Hyderabad), pharmaceuticals, manufacturing, agriculture (paddy)",
+          ],
+          festivals: ["Bathukamma, Bonalu, Sankranti"],
+          nationalParks: ["Kawal NP", "Mrugavani (Hyderabad deer park)"],
+          sanctuaries: ["Pocharam WLS", "Nagarjunsagar-Srisailam TR (parts)"],
+          rivers: ["Godavari", "Krishna", "Manjira", "Musking"],
+          dams: [
+            "Sriram Sagar (Pochampadu)",
+            "Nagarjuna Sagar (shared)",
+            "Nizam Sagar",
+          ],
+          mountainRanges: ["Eastern Ghats fringe, Deccan plateau"],
+          importantCities: [
+            "Hyderabad",
+            "Warangal",
+            "Nizamabad",
+            "Karimnagar",
+            "Khammam",
+          ],
+          famousSites: [
+            "Charminar, Golconda Fort, Ramappa Temple (Warangal)",
+            "Ramoji Film City",
+          ],
+          history:
+            "Hyderabad formerly capital of Nizam; joined India in 1948 and reorganized in 2014 to form Telangana.",
+          climate: "Semi-arid to tropical; hot summers and moderate monsoon.",
+          notes: "Major IT hub and growing industrial base.",
+        },
+
+        Tripura: {
+          population: "4,200,000",
+          literacy: "87.2%",
+          capital: "Agartala",
+          stateBird: "Green Imperial Pigeon / Hill myna (local)",
+          stateAnimal: "Phayre's leaf monkey (capped langur) regionally",
+          stateFlower: "Night-flowering jasmine (local uses)",
+          stateTree: "Agarwood / Sal (in parts)",
+          airports: ["Agartala Airport (IXA)"],
+          railwayZones: [
+            "Northeast Frontier Railway (NFR) expanding rail links)",
+          ],
+          mainIndustries: [
+            "Agriculture (rice), rubber plantations, handicrafts, tourism",
+          ],
+          festivals: ["Kharchi Puja, Garia Puja, Durga Puja"],
+          nationalParks: [
+            "Trishna NP (Tripura)",
+            "Sepahijala WLS (near Agartala)",
+          ],
+          sanctuaries: ["Sepahijala Wildlife Sanctuary"],
+          rivers: ["Gomati", "Haora"],
+          dams: ["Small irrigation reservoirs / water supply projects"],
+          mountainRanges: ["Barail Range fringe"],
+          importantCities: ["Agartala", "Udaipur (Tripura)"],
+          famousSites: ["Neermahal Palace", "Unakoti rock carvings"],
+          history:
+            "Former princely state with rich tribal traditions; merged into India in 1949.",
+          climate: "Humid subtropical with heavy rainfall during monsoon.",
+          notes:
+            "Cultural festivals and palace architecture are tourist draws.",
+        },
+
+        "Uttar Pradesh": {
+          population: "241,000,000",
+          literacy: "70%",
+          capital: "Lucknow",
+          stateBird: "Sarus Crane (seasonal)",
+          stateAnimal: "Barasingha / Tiger (Dudhwa NP region)",
+          stateFlower: "Palash (Flame of the forest)",
+          stateTree: "Peepal (Ficus religiosa)",
+          airports: [
+            "Chaudhary Charan Singh (Lucknow - LKO)",
+            "Kanpur Airport (KNU)",
+            "Varanasi (VNS)",
+            "Agra (AGR)",
+          ],
+          railwayZones: [
+            "Northern Railway (NR)",
+            "North Central Railway (NCR)",
+          ],
+          mainIndustries: [
+            "Agriculture (sugarcane, wheat), handicrafts (carpets), power generation, manufacturing",
+          ],
+          festivals: ["Diwali, Holi, Eid, Kumbh Mela (held in Prayagraj)"],
+          nationalParks: [
+            "Dudhwa NP (tiger reserve)",
+            "Katerniaghat TR (tiger buffer)",
+          ],
+          sanctuaries: ["Pilibhit TR region adjacent"],
+          rivers: ["Ganges (Ganga)", "Yamuna", "Ghaghara", "Gandak"],
+          dams: [
+            "Rihand (Renukoot region), barrages and canal systems such as Farakka link (Bengal border)",
+          ],
+          mountainRanges: ["Shivalik foothills (north)"],
+          importantCities: [
+            "Lucknow",
+            "Varanasi",
+            "Agra",
+            "Kanpur",
+            "Allahabad (Prayagraj)",
+          ],
+          famousSites: [
+            "Taj Mahal (Agra), Varanasi ghats, Sarnath, Lucknow heritage sites",
+          ],
+          history:
+            "Ancient and medieval centers of religion and empires; Mughal and British influences strong.",
+          climate:
+            "Subtropical; very hot summers, cold winters in north, monsoon rains.",
+          notes:
+            "Most populous Indian state with mixed urban and rural economies.",
+        },
+
+        Uttarakhand: {
+          population: "11,200,000",
+          literacy: "79.6%",
+          capital: "Dehradun (Winter capital), Gairsain (summer designated)",
+          stateBird: "Himalayan Monal / Koklass Pheasant",
+          stateAnimal: "Snow Leopard (high altitudes) / Musk Deer",
+          stateFlower: "Brahma Kamal (Saussurea obvallata)",
+          stateTree: "Deodar (Cedrus deodara)",
+          airports: [
+            "Jolly Grant Airport (Dehradun - DED)",
+            "Pantnagar (small)",
+          ],
+          railwayZones: [
+            "Northern Railway (NR) connectivity at Kathgodam and Rishikesh regions",
+          ],
+          mainIndustries: [
+            "Tourism (pilgrimage & adventure), hydroelectricity, horticulture",
+          ],
+          festivals: ["Kumbh Mela (Haridwar), Nanda Devi Raj Jat (periodic)"],
+          nationalParks: [
+            "Jim Corbett NP",
+            "Valley of Flowers NP",
+            "Nanda Devi NP",
+            "Gangotri NP",
+            "Rajaji NP",
+            "Govind Pashu Vihar NP",
+          ],
+          sanctuaries: ["Askot WLS, Kedarnath WLS (adjacent regions)"],
+          rivers: ["Ganga (Alaknanda & Bhagirathi headstreams)", "Yamuna"],
+          dams: [
+            "Tehri Dam (major hydroelectric project)",
+            "Pipalkoti and barrage works",
+          ],
+          mountainRanges: ["Himalayas (Garhwal & Kumaon ranges)"],
+          importantCities: [
+            "Dehradun",
+            "Haridwar",
+            "Rishikesh",
+            "Nainital",
+            "Mussoorie",
+          ],
+          famousSites: [
+            "Char Dham pilgrimage route (Yamunotri, Gangotri, Kedarnath, Badrinath), Valley of Flowers",
+          ],
+          history: "Ancient Himalayan kingdoms and pilgrimage routes.",
+          climate:
+            "Mountain climate varying by altitude; cold winters and monsoon influence.",
+          notes:
+            "Major pilgrimage and biodiversity hotspot with many protected areas.",
+        },
+
+        "West Bengal": {
+          population: "101,000,000",
+          literacy: "77.1%",
+          capital: "Kolkata",
+          stateBird:
+            "Open-billed Stork / White-throated Kingfisher (wetland species prominent)",
+          stateAnimal: "Royal Bengal Tiger (Sundarbans)",
+          stateFlower: "Night-flowering Jasmine (Parijat sometimes cited)",
+          stateTree: "Sal and tropical species in forests",
+          airports: [
+            "Netaji Subhas Chandra Bose Intl (Kolkata - CCU)",
+            "Bagdogra (IXB)",
+            "Digha (small regional)",
+          ],
+          railwayZones: ["Eastern Railway (ER)", "South Eastern Railway (SER)"],
+          mainIndustries: [
+            "Manufacturing (jute historically), tea (Darjeeling), shipping (Kolkata port), services",
+          ],
+          festivals: ["Durga Puja (major), Poila Boishakh (Bengali New Year)"],
+          nationalParks: [
+            "Sundarbans NP (UNESCO WHS)",
+            "Buxa NP",
+            "Neora Valley NP",
+            "Gorumara NP",
+            "Jaldapara NP",
+            "Singalila NP",
+          ],
+          sanctuaries: ["Sundarbans Mangrove Reserve", "Mahananda WLS"],
+          rivers: [
+            "Hooghly (Ganges distributary)",
+            "Teesta",
+            "Rupnarayan",
+            "Ajay",
+          ],
+          dams: ["Teesta barrage & dams upstream, Farakka Barrage influence"],
+          mountainRanges: [
+            "Darjeeling Himalayas (north), Chota Nagpur plateau fringe in west",
+          ],
+          importantCities: [
+            "Kolkata",
+            "Darjeeling",
+            "Siliguri",
+            "Digha",
+            "Asansol",
+          ],
+          famousSites: [
+            "Sundarbans Tiger Reserve",
+            "Victoria Memorial (Kolkata)",
+            "Darjeeling Himalayan Railway (toy train, UNESCO)",
+          ],
+          history:
+            "Bengal renaissance, colonial presidency capital of British India (Kolkata), rich literary and cultural history.",
+          climate:
+            "Tropical wet and dry along the plains; temperate in Darjeeling hills.",
+          notes:
+            "Major cultural and historical state with strong agricultural and tea economies.",
+        },
+
+        "Andaman and Nicobar Islands": {
+          population: "430,000",
+          literacy: "86.6%",
+          capital: "Port Blair",
+          stateBird: "Andaman Treepie / Andaman Wood Pigeon",
+          stateAnimal: "Andaman Wild Pig / Dugong (marine)",
+          stateFlower: "Chidia / local tropical blossoms",
+          stateTree: "Coconut, Andaman Redwood species",
+          airports: [
+            "Veer Savarkar Airport (Port Blair - IXZ)",
+            "Commercial water aerodromes and helipads",
+          ],
+          railwayZones: ["No rail; island transport by road/sea/air"],
+          mainIndustries: [
+            "Tourism (scuba diving, beaches), fishing, small-scale agriculture",
+          ],
+          festivals: ["Island cultural festivals; Island Tourism events"],
+          nationalParks: [
+            "Mount Harriet NP, Mahatma Gandhi Marine National Park, Rani Jhansi Marine NP",
+          ],
+          sanctuaries: [
+            "Chidiya Tapu protected areas, various marine sanctuaries",
+          ],
+          rivers: ["Short island streams; no major rivers"],
+          dams: ["Local reservoirs"],
+          mountainRanges: ["Island hills and ridges (Andaman Range)"],
+          importantCities: [
+            "Port Blair",
+            "Havelock (Swaraj Dweep)",
+            "Neil Island (Shaheed Dweep)",
+          ],
+          famousSites: [
+            "Cellular Jail (historic), Radhanagar Beach, coral reefs and diving spots",
+          ],
+          history:
+            "Strategic islands in Bay of Bengal with colonial prison history and indigenous tribes.",
+          climate: "Tropical maritime climate with heavy monsoon.",
+          notes:
+            "High marine biodiversity and coral reef ecosystems; conservation-sensitive.",
+        },
+
+        Chandigarh: {
+          population: "1,170,000",
+          literacy: "89.8%",
+          capital: "Chandigarh",
+          stateBird: "Indian Grey Hornbill / Common Myna (urban)",
+          stateAnimal:
+            "Urbanized area with surrounding wildlife (Nilgai nearby)",
+          stateFlower: "Bougainvillea / seasonal decorative species",
+          stateTree: "Flame of the Forest / Banyan planted extensively",
+          airports: ["Chandigarh Airport (IXC)"],
+          railwayZones: ["Northern Railway (NR) connectivity"],
+          mainIndustries: [
+            "Public administration (as union territory & capital), IT parks, services",
+          ],
+          festivals: ["Rose Festival, seasonal cultural festivals"],
+          nationalParks: [],
+          sanctuaries: ["Sukhna Lake protected area"],
+          rivers: ["Ghaggar nearby; Sutlej near region"],
+          dams: ["Local reservoirs"],
+          mountainRanges: ["Shivalik foothills nearby"],
+          importantCities: ["Chandigarh (planned city by Le Corbusier)"],
+          famousSites: [
+            "Rock Garden (Nek Chand), Capitol Complex, Sukhna Lake",
+          ],
+          history:
+            "Post-independence planned city acting as capital for Punjab and Haryana.",
+          climate: "Subtropical with hot summers and cool winters.",
+          notes: "Architectural heritage and well-planned urban layout.",
+        },
+
+        Delhi: {
+          population: "20,600,000",
+          literacy: "88.3%",
+          capital: "New Delhi (India's national capital)",
+          stateBird: "House Sparrow / Indian Grey Hornbill locally",
+          stateAnimal:
+            "No single state animal (urban fauna includes jackals, nilgai in outskirts)",
+          stateFlower: "Gulmohar (Royal Poinciana) widely planted",
+          stateTree: "Neem",
+          airports: ["Indira Gandhi Intl (DEL)"],
+          railwayZones: [
+            "Northern Railway (NR), multiple major stations (NDLS, Nizamuddin, Anand Vihar)",
+          ],
+          mainIndustries: ["Government, services, IT, manufacturing, media"],
+          festivals: ["Diwali, Holi, Qutub Festival, Republic Day events"],
+          nationalParks: [
+            "Asola Bhatti Wildlife Sanctuary (urban), Yamuna biodiversity areas",
+          ],
+          sanctuaries: ["Sultanpur Bird Sanctuary (nearby)"],
+          rivers: ["Yamuna (major river flowing through Delhi)"],
+          dams: ["Wazirabad and Yamuna barrages, waterworks"],
+          mountainRanges: ["Aravalli nearby (south-west)"],
+          importantCities: ["New Delhi, Old Delhi (historic core)"],
+          famousSites: [
+            "Red Fort, Qutub Minar, India Gate, Lotus Temple, Akshardham, Jama Masjid",
+          ],
+          history:
+            "Ancient and medieval city with numerous empires (Delhi Sultanate, Mughals) and British colonial capital.",
+          climate:
+            "Humid subtropical with hot summers and cool winters; air quality challenges seasonally.",
+          notes:
+            "National capital with major political and cultural institutions.",
+        },
+
+        "Jammu and Kashmir": {
+          population: "13,600,000",
+          literacy: "68%",
+          capital: "Srinagar (summer) / Jammu (winter)",
+          stateBird: "Kashmir Great Tit / Himalayan Monal regionally",
+          stateAnimal:
+            "Hangul (Kashmir stag, rare), Snow Leopard in high altitudes",
+          stateFlower: "Indigofera / Wildflowers (region varies)",
+          stateTree: "Deodar (Cedrus deodara) / Kail",
+          airports: ["Srinagar Intl (SXR)", "Jammu Airport (IXJ)"],
+          railwayZones: [
+            "Northern Railway (expanding Kashmir rail link projects)",
+          ],
+          mainIndustries: [
+            "Tourism (Kashmir Valley), horticulture (apples), handicrafts (pashmina), saffron",
+          ],
+          festivals: [
+            "Heritage and regional festivals; Eid, Baisakhi in Jammu",
+          ],
+          nationalParks: ["Hemis NP", "Dachigam NP", "Kishtwar NP"],
+          sanctuaries: ["Overa-Aru WLS", "Wular Lake conservation zones"],
+          rivers: ["Jhelum", "Chenab", "Indus tributaries (Sparsely)"],
+          dams: ["Baglihar, Uri projects along Chenab and Jhelum tributaries"],
+          mountainRanges: [
+            "Karakoram (north), Pir Panjal, Great Himalayan range",
+          ],
+          importantCities: [
+            "Srinagar",
+            "Jammu",
+            "Pahalgam",
+            "Gulmarg",
+            "Leh (historically in this region before reorganization)",
+          ],
+          famousSites: [
+            "Dal Lake, Shankaracharya Temple, Vaishno Devi (Jammu shrine)",
+          ],
+          history:
+            "Centuries of cultural exchange, princely state era, 1947 partition impacts and modern political reorganization.",
+          climate:
+            "Cold alpine climate in high altitudes; temperate valley climate in Srinagar.",
+          notes:
+            "Regionally sensitive area with high strategic importance and natural beauty.",
+        },
+
+        Ladakh: {
+          population: "300,000",
+          literacy: "77%",
+          capital: "Leh (summer) / Kargil (administration varied)",
+          stateBird: "Black-necked Crane (in wintering grounds)",
+          stateAnimal: "Snow Leopard, Kiang (Tibetan wild ass)",
+          stateFlower: "Himalayan wildflowers in alpine meadows",
+          stateTree: "Dwarf willows and hardy shrubs",
+          airports: [
+            "Leh Kushok Bakula Rimpochee Airport (IXL)",
+            "Kargil (non-scheduled)",
+          ],
+          railwayZones: ["No rail; high-altitude road & air links"],
+          mainIndustries: [
+            "Tourism (adventure & Buddhist culture), agriculture in irrigated pockets, military presence",
+          ],
+          festivals: ["Losar, Ladakh Festival, Hemis festival"],
+          nationalParks: ["Hemis NP", "Changthang NP"],
+          sanctuaries: ["Changthang Cold Desert (protected plains)"],
+          rivers: ["Indus (major river)"],
+          dams: [
+            "Local small reservoirs; strategic water projects under development",
+          ],
+          mountainRanges: ["Ladakh Range, Karakoram, Zanskar Range"],
+          importantCities: [
+            "Leh",
+            "Kargil",
+            "Nubra Valley",
+            "Pangong Tso area",
+          ],
+          famousSites: [
+            "Pangong Lake, Nubra Valley, Thiksey Monastery, Hemis Monastery",
+          ],
+          history:
+            "Ancient Silk Route crossroads; Tibetan Buddhist culture; became separate UT with Ladakh in 2019.",
+          climate:
+            "Cold desert (high altitude) with severe winters and short mild summers.",
+          notes: "Sparse population, strategic importance, fragile ecosystems.",
+        },
+
+        Lakshadweep: {
+          population: "70,000",
+          literacy: "92.3%",
+          capital: "Kavaratti",
+          stateBird:
+            "Seabirds (terns, noddies) / White-breasted Waterhen in islands",
+          stateAnimal:
+            "Dugong (marine, vulnerable), sea turtles (Olive Ridley)",
+          stateFlower: "Coconut blossom (dominant vegetation)",
+          stateTree: "Coconut",
+          airports: ["Agatti Aerodrome (AGX)"],
+          railwayZones: ["No rail (islands)"],
+          mainIndustries: [
+            "Fisheries, tourism (limited eco-tourism), coconut products",
+          ],
+          festivals: ["Island-specific cultural festivals"],
+          nationalParks: ["Kavaratti Marine NP / coral reserves"],
+          sanctuaries: ["Marine protected zones and coral sanctuaries"],
+          rivers: ["No rivers; lagoons and backwaters"],
+          dams: ["No dams; rainwater harvesting and desalination projects"],
+          mountainRanges: ["Coral atolls (no true mountains)"],
+          importantCities: ["Kavaratti", "Agatti", "Bangaram (island)"],
+          famousSites: ["Coral reefs, diving sites, pristine lagoons"],
+          history:
+            "Island cultures with seafaring history; strategic maritime location.",
+          climate:
+            "Tropical maritime climate; warm and humid with monsoon rains.",
+          notes:
+            "High marine biodiversity; conservation priorities for coral reefs and turtles.",
+        },
+
+        Puducherry: {
+          population: "1,500,000",
+          literacy: "91.2%",
+          capital: "Puducherry (Pondicherry)",
+          stateBird: "Pond Heron / Open-billed Stork in wetlands",
+          stateAnimal: "Fishing cat (in wetlands) / common mammals",
+          stateFlower: "Bauhinia / Flame of the Forest in landscaping",
+          stateTree: "Neem / Coconut",
+          airports: [
+            "Puducherry Airport (PNY) - limited operations; Chennai Intl (nearby major)",
+          ],
+          railwayZones: ["Southern Railway (nearby major lines)"],
+          mainIndustries: ["Tourism (French Quarter), education, fisheries"],
+          festivals: ["Puducherry Heritage Festival, French cultural events"],
+          nationalParks: ["Gulf of Mannar Marine region overlaps (nearby)"],
+          sanctuaries: ["Ousteri wetland (conservation zone)"],
+          rivers: [
+            "Small coastal streams; upstream Pennaiyar and Palar catchments nearby",
+          ],
+          dams: ["Local tanks and irrigation reservoirs"],
+          mountainRanges: ["Eastern Ghats fringe (nearby)"],
+          importantCities: [
+            "Puducherry town",
+            "Auroville (international community)",
+            "Karaikal",
+          ],
+          famousSites: [
+            "Auroville, French colonial quarter, Pondicherry beaches",
+          ],
+          history:
+            "Former French colony with distinctive colonial architecture and Aurobindo Ashram legacy.",
+          climate: "Tropical coastal climate; pleasant sea breeze.",
+          notes:
+            "Unique Franco-Indian cultural ambience and pilgrimage/tourist attractions.",
+        },
+      };
+      const idToNameFallback = {
+        INAP: "Andhra Pradesh",
+        INAR: "Arunachal Pradesh",
+        INAS: "Assam",
+        INBR: "Bihar",
+        INCT: "Chhattisgarh",
+        INGA: "Goa",
+        INGJ: "Gujarat",
+        INHR: "Haryana",
+        INHP: "Himachal Pradesh",
+        INJH: "Jharkhand",
+        INKA: "Karnataka",
+        INKL: "Kerala",
+        INMP: "Madhya Pradesh",
+        INMH: "Maharashtra",
+        INMN: "Manipur",
+        INML: "Meghalaya",
+        INMZ: "Mizoram",
+        INNL: "Nagaland",
+        INOR: "Odisha",
+        INPB: "Punjab",
+        INRJ: "Rajasthan",
+        INSK: "Sikkim",
+        INTN: "Tamil Nadu",
+        INTG: "Telangana",
+        INTR: "Tripura",
+        INUP: "Uttar Pradesh",
+        INUT: "Uttarakhand",
+        INWB: "West Bengal",
+        INAN: "Andaman and Nicobar Islands",
+        INCH: "Chandigarh",
+        INDL: "Delhi",
+        INJK: "Jammu and Kashmir",
+        INLA: "Ladakh",
+        INLD: "Lakshadweep",
+        INPY: "Puducherry",
+      };
+
+      fetch("india.svg")
+        .then((r) => {
+          if (!r.ok) throw new Error("Could not load india.svg — check path.");
+          return r.text();
+        })
+        .then((svgText) => {
+          document.getElementById("map").innerHTML = svgText;
+          initMapInteractivity();
+        })
+        .catch((err) => {
+          document.getElementById("map").innerHTML =
+            "<div style='padding:24px;color:#b91c1c'>Error loading india.svg — make sure the file exists in the same folder. See console for details.</div>";
+          console.error(err);
+        });
+
+      let view = {
+        scale: 1,
+        minScale: 0.8,
+        maxScale: 6,
+        x: 0,
+        y: 0,
+      };
+
+      function initMapInteractivity() {
+        const svgEl = document.querySelector("#map svg");
+        if (!svgEl) return;
+        const allPaths = svgEl.querySelectorAll("path, g[id]");
+        allPaths.forEach((el) => {
+          if (el.id) el.classList.add("state");
+        });
+
+        const svgWrap = document.getElementById("svg-wrap");
+        const svgRoot = svgEl;
+        svgRoot.style.transformOrigin = "0 0";
+
+        function applyTransform() {
+          svgRoot.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+        }
+        applyTransform();
+
+        document.getElementById("zoom-in").addEventListener("click", () => {
+          view.scale = Math.min(view.maxScale, view.scale * 1.25);
+          applyTransform();
+        });
+        document.getElementById("zoom-out").addEventListener("click", () => {
+          view.scale = Math.max(view.minScale, view.scale / 1.25);
+          applyTransform();
+        });
+        document.getElementById("fit").addEventListener("click", () => {
+          view = {
+            scale: 1,
+            minScale: 0.8,
+            maxScale: 6,
+            x: 0,
+            y: 0,
+          };
+          applyTransform();
+        });
+
+        let dragging = false,
+          last = [0, 0];
+        svgWrap.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          last = [e.clientX, e.clientY];
+          svgWrap.setPointerCapture(e.pointerId);
+        });
+        svgWrap.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - last[0],
+            dy = e.clientY - last[1];
+          last = [e.clientX, e.clientY];
+          view.x += dx;
+          view.y += dy;
+          applyTransform();
+        });
+        svgWrap.addEventListener("pointerup", (e) => {
+          dragging = false;
+        });
+        svgWrap.addEventListener("pointercancel", (e) => {
+          dragging = false;
+        });
+
+        let touchState = {
+          pointers: new Map(),
+        };
+        svgWrap.addEventListener("pointerdown", (e) => {
+          touchState.pointers.set(e.pointerId, [e.clientX, e.clientY]);
+        });
+        svgWrap.addEventListener("pointerup", (e) => {
+          touchState.pointers.delete(e.pointerId);
+          touchState.baseDist = null;
+        });
+        svgWrap.addEventListener("pointercancel", (e) => {
+          touchState.pointers.delete(e.pointerId);
+          touchState.baseDist = null;
+        });
+        svgWrap.addEventListener("pointermove", (e) => {
+          if (!touchState.pointers.has(e.pointerId)) return;
+          touchState.pointers.set(e.pointerId, [e.clientX, e.clientY]);
+          if (touchState.pointers.size >= 2) {
+            const pts = Array.from(touchState.pointers.values());
+            const [x1, y1] = pts[0],
+              [x2, y2] = pts[1];
+            const dist = Math.hypot(x2 - x1, y2 - y1);
+            if (!touchState.baseDist) {
+              touchState.baseDist = dist;
+              touchState.baseScale = view.scale;
+            } else {
+              const ratio = dist / touchState.baseDist;
+              view.scale = Math.min(
+                view.maxScale,
+                Math.max(view.minScale, touchState.baseScale * ratio)
+              );
+              applyTransform();
+            }
+          }
+        });
+
+        const tooltip = document.getElementById("tooltip");
+        const ttName = document.getElementById("tt-name");
+        const ttMeta = document.getElementById("tt-meta");
+        const ttList = document.getElementById("tt-list");
+        const detailTitle = document.getElementById("detail-title");
+        const detailSub = document.getElementById("detail-sub");
+        const detailContent = document.getElementById("detail-content");
+
+        function shortSummaryHTML(name, data) {
+          if (!data)
+            return {
+              meta: "No data",
+              listHTML: "",
+            };
+          const meta = `${data.capital} • Pop: ${data.population} • Literacy: ${data.literacy}`;
+          const lines = [];
+          lines.push(`<div><b>Bird:</b> ${data.stateBird || "—"}</div>`);
+          lines.push(`<div><b>Animal:</b> ${data.stateAnimal || "—"}</div>`);
+          lines.push(
+            `<div><b>Parks:</b> ${
+              (data.nationalParks || []).slice(0, 3).join(", ") || "—"
+            }</div>`
+          );
+          lines.push(
+            `<div><b>Rivers:</b> ${
+              (data.rivers || []).slice(0, 3).join(", ") || "—"
+            }</div>`
+          );
+          return {
+            meta,
+            listHTML: lines.join(""),
+          };
+        }
+
+        function showTooltipAt(x, y, name, data) {
+          ttName.textContent = name;
+          const built = shortSummaryHTML(name, data);
+          ttMeta.textContent = built.meta;
+          ttList.innerHTML = built.listHTML;
+          let left = x + 12;
+          let top = y - 8;
+          const maxLeft = window.innerWidth - 360;
+          if (left > maxLeft) left = maxLeft;
+          if (top < 6) top = 6;
+          tooltip.style.left = left + "px";
+          tooltip.style.top = top + "px";
+          tooltip.classList.add("visible");
+          tooltip.setAttribute("aria-hidden", "false");
+        }
+
+        function hideTooltip() {
+          tooltip.classList.remove("visible");
+          tooltip.setAttribute("aria-hidden", "true");
+        }
+
+        function arrayChips(arr) {
+          if (!arr || arr.length === 0)
+            return '<div class="muted small">No entries</div>';
+          return `<div class="chips">${arr
+            .map((a) => `<div class="chip">${a}</div>`)
+            .join("")}</div>`;
+        }
+
+        function renderDetailPanel(name, data) {
+          if (!data) {
+            detailTitle.textContent = name;
+            detailSub.textContent = "No data available.";
+            detailContent.innerHTML =
+              '<div class="muted small">No detailed profile found.</div>';
+            return;
+          }
+          detailTitle.textContent = name;
+          detailSub.textContent = `Capital: ${data.capital} • Population: ${data.population} • Literacy: ${data.literacy}`;
+          let html = "";
+          html += `<div class="section"><h4>State/UT Symbols</h4>
+                  <div class="chips">
+                    <div class="chip"><b>Bird:</b> ${
+                      data.stateBird || "—"
+                    }</div>
+                    <div class="chip"><b>Animal:</b> ${
+                      data.stateAnimal || "—"
+                    }</div>
+                    <div class="chip"><b>Flower:</b> ${
+                      data.stateFlower || "—"
+                    }</div>
+                    <div class="chip"><b>Tree:</b> ${
+                      data.stateTree || "—"
+                    }</div>
+                  </div></div>`;
+
+          html += `<div class="section"><h4>Connectivity & Economy</h4>
+                 <div class="muted small"><b>Airports:</b> ${
+                   (data.airports || []).join(", ") || "—"
+                 }</div>
+                 <div class="muted small"><b>Railway Zones:</b> ${
+                   (data.railwayZones || []).join(", ") || "—"
+                 }</div>
+                 <div class="muted small"><b>Main industries:</b> ${
+                   (data.mainIndustries || []).join(", ") || "—"
+                 }</div>
+                 <div class="muted small"><b>Major festivals:</b> ${
+                   (data.festivals || []).join(", ") || "—"
+                 }</div>
+                 </div>`;
+
+          html += `<div class="section"><h4>Protected Areas</h4>${arrayChips(
+            data.nationalParks
+          )}${arrayChips(data.sanctuaries)}</div>`;
+          html += `<div class="section"><h4>Rivers & Water Infrastructure</h4>${arrayChips(
+            data.rivers
+          )}${arrayChips(data.dams)}</div>`;
+          html += `<div class="section"><h4>Geography</h4>${arrayChips(
+            data.mountainRanges
+          )}</div>`;
+          html += `<div class="section"><h4>Important Cities & Places</h4>${arrayChips(
+            data.importantCities
+          )}</div>`;
+          html += `<div class="section"><h4>Famous Sites & Attractions</h4>${arrayChips(
+            data.famousSites
+          )}</div>`;
+          html += `<div class="section"><h4>History & Notes</h4><div class="muted small">${
+            data.history || "—"
+          }</div></div>`;
+          html += `<div class="section"><h4>Climate</h4><div class="muted small">${
+            data.climate || "—"
+          }</div></div>`;
+
+          detailContent.innerHTML = html;
+        }
+
+        const interactiveEls = svgRoot.querySelectorAll(".state");
+        interactiveEls.forEach((el) => {
+          const rawId = el.id || "";
+          const name =
+            idToNameFallback[rawId] ||
+            rawId ||
+            el.getAttribute("data-name") ||
+            el.getAttribute("title") ||
+            "Unknown";
+          const data = STATE_DATA[name];
+
+          el.addEventListener("pointerenter", (ev) => {
+            if (window.innerWidth > 700) {
+              showTooltipAt(ev.clientX, ev.clientY, name, data);
+              renderDetailPanel(name, data);
+            }
+          });
+          el.addEventListener("pointermove", (ev) => {
+            if (
+              window.innerWidth > 700 &&
+              tooltip.classList.contains("visible")
+            ) {
+              let left = ev.clientX + 12;
+              let top = ev.clientY - 8;
+              const maxLeft = window.innerWidth - 360;
+              if (left > maxLeft) left = maxLeft;
+              if (top < 6) top = 6;
+              tooltip.style.left = left + "px";
+              tooltip.style.top = top + "px";
+            }
+          });
+          el.addEventListener("pointerleave", (ev) => {
+            if (window.innerWidth > 700) hideTooltip();
+          });
+
+          el.addEventListener("click", (ev) => {
+            if (window.innerWidth <= 1000) {
+              // update panel on tap
+              renderDetailPanel(name, data);
+              const panel = document.getElementById("detail-panel");
+              panel.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          });
+
+          el.setAttribute("tabindex", "0");
+          el.addEventListener("focus", () => {
+            renderDetailPanel(name, data);
+          });
+          el.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") renderDetailPanel(name, data);
+          });
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") hideTooltip();
+        });
+
+        renderDetailPanel("India — Hover or tap a state", {
+          capital: "—",
+          population: "—",
+          literacy: "—",
+          stateBird: "—",
+          stateAnimal: "—",
+          nationalParks: [],
+          sanctuaries: [],
+          rivers: [],
+          dams: [],
+          mountainRanges: [],
+          importantCities: [],
+          famousSites: [],
+          history: "Hover over or tap any state/UT to see full profile.",
+          climate: "—",
+        });
+      }
+    </script>
+  </body>
+</html>
